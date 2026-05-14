@@ -43,33 +43,7 @@ object Project {
         case "n" =>
           println("❌ NO OPT")
           outputDir = "/output/NoOpt"
-          //        rddCalls
-          //          .filter(row => row != header) // Remove header
-          //          .flatMap(row => parse311(row)) // Parse
-          //          .filter(r => r.id != null && r.incidentAddress != "") // Avoid not regular entries
-          //          .map(r => ((r.incidentAddress, r.city, r.problemType, r.agency), 1))
-          //          .reduceByKey((v1, v2) => v1 + v2)
-          //          .cache()
-          //          .map(r => ((r._1._1, r._1._2), (r._1._3, r._1._4, r._2)))
-          //          .sortByKey()
-          //          .groupByKey()
-          //          .mapValues(v => v.toSeq.sortBy(_._3)(Ordering[Int].reverse))
-          //          .sortBy(r => r._2.size, ascending = false)
-          //          .toDF().write.format("json").mode(SaveMode.Overwrite)
-          //          .save(Commons.getDatasetPath(writeMode, outputDir))
 
-          //        rddCalls
-          //          .filter(row => row != header) // Remove header
-          //          .flatMap(row => parse311(row)) // Parse
-          //          .filter(r => r.id != null && r.incidentAddress != "") // Avoid not regular entries
-          //          .map(r => ((r.incidentAddress, r.city, r.problemType, r.agency), 1))
-          //          .reduceByKey(_ + _) // Counting same probems for incident address
-          //          .sortBy(r => r._2, ascending = false)
-          //          .map(r => ((r._1._1, r._1._2), (List((r._1._3, r._1._4, r._2)), 1)))
-          //          .reduceByKey((v1, v2) => (v1._1 ++ v2._1, v1._2 + v2._2))
-          //          .sortBy(_._2._2, ascending = false)
-          //          .toDF().write.format("json").mode(SaveMode.Overwrite)
-          //          .save(Commons.getDatasetPath(writeMode, outputDir))
           val cleanRddCalls = rddCalls
             .filter(row => row != header) // Remove header
             .flatMap(row => parse311(row)) // Parse
@@ -136,34 +110,6 @@ object Project {
             .sortBy(_._1._2, ascending = false)
             .toDF().write.format("json").mode(SaveMode.Overwrite)
             .save(Commons.getDatasetPath(writeMode, outputDir))
-
-        //        rddCalls
-        //          .filter(row => row != header) // Remove header
-        //          .flatMap(row => parse311(row)) // Parse
-        //          .filter(r => r.id != null && r.incidentAddress != "") // Avoid not regular entries
-        //          .map(r => ((r.incidentAddress, r.city), (r.problemType, r.agency)))
-        //          .aggregateByKey(
-        //            (
-        //              Map.empty[(String, String), Int],
-        //              0
-        //            )
-        //          )(
-        //            (acc, v) => (acc._1.updated(v, acc._1.getOrElse(v, 0) + 1), acc._2 + 1),
-        //            (a, b) => (
-        //              (a._1.toList ++ b._1.toList)
-        //                .groupBy(_._1)
-        //                .map { case (k, vs) => k -> vs.map(_._2).sum },
-        //              a._2 + b._2
-        //            )
-        //          )
-        //          .map { case ((address, city), (problemMap, _)) =>
-        //              val tot = problemMap.size
-        //              (address, city, problemMap.toList, tot)
-        //          }
-        //          .sortBy(_._4, ascending = false)
-        //          .toDF("address", "city", "problems", "totalCount")
-        //          .write.format("json").mode(SaveMode.Overwrite)
-        //          .save(Commons.getDatasetPath(writeMode, outputDir))
 
         case _ =>
           println("No Optimised option is specified")
